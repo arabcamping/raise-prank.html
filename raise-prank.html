@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طلب زيادة راتب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE8D8;
+    --ink:#2B2823;
+    --stamp:#8B3A3A;
+    --gold:#A9822C;
+    --green:#3E6B4F;
+    --line:#c9bfa3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(169,130,44,0.06), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(139,58,58,0.06), transparent 40%),
+      var(--paper);
+    font-family:'Cairo', sans-serif;
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    overflow-x:hidden;
+  }
+
+  .memo{
+    position:relative;
+    width:100%;
+    max-width:560px;
+    background:#fbf8f0;
+    border:1px solid var(--line);
+    box-shadow: 0 2px 0 var(--line), 0 20px 50px rgba(0,0,0,0.18);
+    padding:40px 36px 36px;
+  }
+  .memo::before{
+    content:"";
+    position:absolute;
+    inset:10px;
+    border:1px dashed var(--line);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:2px;
+    color:var(--gold);
+    font-weight:800;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Amiri', serif;
+    font-size:32px;
+    margin:0 0 22px;
+    font-weight:700;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:16px;
+  }
+  .row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    color:#5a5548;
+    margin-bottom:10px;
+    border-bottom:1px dotted var(--line);
+    padding-bottom:6px;
+  }
+  .row b{color:var(--ink);}
+  p.body-text{
+    font-family:'Amiri', serif;
+    font-size:19px;
+    line-height:1.9;
+    margin:26px 0 30px;
+  }
+  .stamp{
+    position:absolute;
+    top:36px;
+    left:34px;
+    width:78px;
+    height:78px;
+    border:3px solid var(--stamp);
+    border-radius:50%;
+    color:var(--stamp);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-size:11px;
+    font-weight:800;
+    transform:rotate(-18deg);
+    opacity:0.75;
+    line-height:1.3;
+  }
+  .actions{
+    position:relative;
+    height:150px;
+    margin-top:10px;
+  }
+  .btn{
+    position:absolute;
+    top:35px;
+    font-family:'Cairo', sans-serif;
+    font-weight:800;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow:0 4px 0 rgba(0,0,0,0.15);
+  }
+  .btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,0.15);}
+  .yes{
+    right:calc(50% + 8px);
+    background:var(--green);
+    color:#fff;
+    padding:8px 18px;
+    font-size:13px;
+  }
+  .no{
+    left:calc(50% + 8px);
+    background:var(--stamp);
+    color:#fff;
+    transition: top .18s ease, left .18s ease, right .18s ease;
+    padding:20px 46px;
+    font-size:22px;
+  }
+  .hint{
+    text-align:center;
+    font-size:12px;
+    color:#948d78;
+    margin-top:8px;
+  }
+
+  /* Fake payment overlay */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(20,18,14,0.6);
+    backdrop-filter: blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .overlay.show{display:flex;}
+  .card{
+    width:100%;
+    max-width:400px;
+    background:#fff;
+    border-radius:16px;
+    padding:32px 28px;
+    text-align:center;
+    box-shadow:0 30px 60px rgba(0,0,0,0.35);
+    font-family:'Cairo', sans-serif;
+  }
+  .spinner{
+    width:54px;height:54px;
+    margin:0 auto 20px;
+    border:5px solid #e5e5e5;
+    border-top-color:var(--green);
+    border-radius:50%;
+    animation:spin 0.8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .card h2{margin:0 0 8px; font-size:22px;}
+  .card p{margin:0; color:#666; font-size:14px;}
+  .amount{
+    font-size:40px;
+    font-weight:800;
+    color:var(--green);
+    margin:18px 0;
+    direction:ltr;
+  }
+  .fine{
+    margin-top:22px;
+    font-size:12px;
+    color:#aaa;
+    border-top:1px dashed #eee;
+    padding-top:14px;
+  }
+  .close-btn{
+    margin-top:18px;
+    background:var(--ink);
+    color:#fff;
+    border:none;
+    padding:10px 24px;
+    border-radius:6px;
+    font-family:'Cairo';
+    font-weight:700;
+    cursor:pointer;
+  }
+  .checkmark{
+    width:64px;height:64px;
+    margin:0 auto 16px;
+    border-radius:50%;
+    background:var(--green);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:32px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="memo">
+    <div class="stamp">سري<br>للغاية</div>
+    <div class="eyebrow">مذكرة داخلية · الموارد البشرية</div>
+    <h1>طلب زيادة راتب</h1>
+    <div class="row"><span>الموظف:</span><b>عدنان الشوملي</b></div>
+    <div class="row"><span>القسم:</span><b>دائرة التزويد</b></div>
+    <div class="row"><span>المدير المختص:</span><b>علي يوسف</b></div>
+    <div class="row"><span>التاريخ:</span><b id="today"></b></div>
+
+    <p class="body-text">
+      بناءً على تقييم الأداء والجهد المبذول خلال الفترة الماضية،
+      هل يوافق الأستاذ علي يوسف على منح الموظف عدنان الشوملي زيادة في الراتب؟
+    </p>
+
+    <div class="actions">
+      <button class="btn yes" onclick="approve()">نعم، موافق</button>
+      <button class="btn no" id="noBtn">لا، مرفوض</button>
+    </div>
+    <div class="hint">القرار النهائي بين أيديكم 👆</div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="card" id="cardContent"></div>
+  </div>
+
+<script>
+document.getElementById('today').textContent = new Date().toLocaleDateString('ar-EG');
+
+// "لا" button dodges the cursor
+const noBtn = document.getElementById('noBtn');
+const actions = document.querySelector('.actions');
+
+function dodge(){
+  // move the whole memo card's button using fixed positioning so the jump
+  // can travel across the entire viewport, not just the small actions box
+  const btnW = noBtn.offsetWidth;
+  const btnH = noBtn.offsetHeight;
+  const margin = 20;
+  const maxX = window.innerWidth - btnW - margin;
+  const maxY = window.innerHeight - btnH - margin;
+  const newLeft = Math.max(margin, Math.random() * maxX);
+  const newTop = Math.max(margin, Math.random() * maxY);
+
+  noBtn.style.position = 'fixed';
+  noBtn.style.left = newLeft + 'px';
+  noBtn.style.top = newTop + 'px';
+  noBtn.style.right = 'auto';
+  noBtn.style.zIndex = 60;
+}
+
+noBtn.addEventListener('mouseenter', dodge);
+noBtn.addEventListener('touchstart', function(e){ e.preventDefault(); dodge(); }, {passive:false});
+noBtn.addEventListener('click', function(e){ e.preventDefault(); dodge(); });
+
+function approve(){
+  const overlay = document.getElementById('overlay');
+  const content = document.getElementById('cardContent');
+  overlay.classList.add('show');
+
+  content.innerHTML = `
+    <div class="spinner"></div>
+    <h2>جاري معالجة الزيادة...</h2>
+    <p>يرجى الانتظار، لا تغلق هذه الصفحة</p>
+  `;
+
+  setTimeout(() => {
+    content.innerHTML = `
+      <div class="checkmark">✓</div>
+      <h2>تمت الموافقة! 🎉</h2>
+      <p>تم اعتماد الزيادة للموظف <b>عدنان الشوملي</b></p>
+      <div class="amount">+$1,000.00</div>
+      <p>تم تحويل المبلغ إلى رصيد عدنان الشوملي</p>
+      <p style="margin-top:10px; font-size:14px; color:#3E6B4F;">🙏 شكراً جزيلاً للأستاذ علي يوسف على موافقته الكريمة</p>
+      <div class="fine">
+        😄 مقلب! هذه ليست عملية حقيقية ولا يوجد أي تحويل مالي فعلي.
+      </div>
+      <button class="close-btn" onclick="document.getElementById('overlay').classList.remove('show')">إغلاق</button>
+    `;
+  }, 2200);
+}
+</script>
+
+</body>
+</html>
